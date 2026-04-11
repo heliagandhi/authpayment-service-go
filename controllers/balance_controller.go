@@ -1,0 +1,74 @@
+package controllers
+
+import (
+	"net/http"
+
+	"authpayment-service-go/request"
+	"authpayment-service-go/response"
+	"authpayment-service-go/services"
+	"authpayment-service-go/utils"
+
+	"github.com/gin-gonic/gin"
+)
+
+type BalanceController struct {
+	service *services.BalanceService
+}
+
+func NewBalanceController() *BalanceController {
+
+	return &BalanceController{
+		service: services.NewBalanceService(),
+	}
+}
+
+func (bc *BalanceController) GetBalance(
+	c *gin.Context,
+) {
+
+	var req request.BalanceRequest
+
+	if err := c.ShouldBindJSON(&req); err != nil {
+
+		utils.ErrorResponse(
+			c,
+			http.StatusBadRequest,
+			"invalid request",
+		)
+
+		return
+	}
+
+	consumerID :=
+		c.GetInt("consumer_id")
+
+	consumer, err :=
+		bc.service.GetBalance(
+			consumerID,
+			req.PhoneNumber,
+		)
+
+	if err != nil {
+
+		utils.ErrorResponse(
+			c,
+			http.StatusBadRequest,
+			err.Error(),
+		)
+
+		return
+	}
+
+	resp :=
+		response.BalanceResponse{
+			Name:        consumer.Name,
+			PhoneNumber: consumer.PhoneNumber,
+			Balance:     consumer.Balance,
+		}
+
+	utils.SuccessResponse(
+		c,
+		"balance retrieved",
+		resp,
+	)
+}
