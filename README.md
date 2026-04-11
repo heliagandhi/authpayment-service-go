@@ -499,7 +499,7 @@ Gunakan:
 
 - Postman
 - curl
-- Swagger (opsional)
+- Swagger ([Swagger Authpayment Transaction](http://localhost:8080/swagger/index.html))
 
 Pastikan selalu menyertakan:
 

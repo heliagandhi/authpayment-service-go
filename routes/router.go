@@ -1,6 +1,11 @@
 package routes
 
 import (
+	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
+
+	_ "authpayment-service-go/docs"
+
 	"authpayment-service-go/controllers"
 	"authpayment-service-go/middleware"
 
@@ -10,6 +15,13 @@ import (
 func SetupRouter() *gin.Engine {
 
 	r := gin.Default()
+
+	r.GET(
+		"/swagger/*any",
+		ginSwagger.WrapHandler(
+			swaggerFiles.Handler,
+		),
+	)
 
 	r.GET("/ping", func(c *gin.Context) {
 		c.JSON(200, gin.H{

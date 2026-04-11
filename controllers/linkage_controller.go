@@ -16,26 +16,31 @@ type LinkageController struct {
 }
 
 func NewLinkageController() *LinkageController {
-
 	return &LinkageController{
 		service: services.NewLinkageService(),
 	}
 }
 
+
+// Link Merchant
+// @Summary Link consumer to merchant
+// @Tags Linkage
+// @Security BearerAuth
+// @Accept json
+// @Produce json
+// @Param request body request.LinkageRequest true "Linkage Request"
+// @Success 200 {object} response.LinkageResponse
+// @Router /linkage [post]
 func (lc *LinkageController) LinkMerchant(
 	c *gin.Context,
 ) {
-
 	var req request.LinkageRequest
-
 	if err := c.ShouldBindJSON(&req); err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
 			"invalid request",
 		)
-
 		return
 	}
 
@@ -49,13 +54,11 @@ func (lc *LinkageController) LinkMerchant(
 		)
 
 	if err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
 			err.Error(),
 		)
-
 		return
 	}
 

@@ -17,25 +17,30 @@ type MerchantController struct {
 }
 
 func NewMerchantController() *MerchantController {
-
 	return &MerchantController{
 		service: services.NewMerchantService(),
 	}
 }
 
+
+// Create Merchant
+// @Summary Create new merchant
+// @Tags Merchant
+// @Accept json
+// @Produce json
+// @Param request body request.CreateMerchantRequest true "Create Merchant"
+// @Success 200 {object} response.MerchantResponse
+// @Router /merchants [post]
 func (mc *MerchantController) Create(
 	c *gin.Context,
 ) {
 	var req request.CreateMerchantRequest
-
 	if err := c.ShouldBindJSON(&req); err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusInternalServerError,
 			err.Error(),
 		)
-
 		return
 	}
 
@@ -46,13 +51,11 @@ func (mc *MerchantController) Create(
 		)
 
 	if err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
 			err.Error(),
 		)
-
 		return
 	}
 
@@ -70,27 +73,28 @@ func (mc *MerchantController) Create(
 	)
 }
 
+
+// Get All Merchants
+// @Summary Get all merchants
+// @Tags Merchant
+// @Produce json
+// @Success 200 {array} response.MerchantResponse
+// @Router /merchants [get]
 func (mc *MerchantController) GetAll(
 	c *gin.Context,
 ) {
-
 	data, err := mc.service.GetAll()
-
 	if err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusInternalServerError,
 			err.Error(),
 		)
-
 		return
 	}
 
 	var resp []response.MerchantResponse
-
 	for _, m := range data {
-
 		resp = append(resp,
 			response.MerchantResponse{
 				ID:           m.ID,
@@ -108,36 +112,37 @@ func (mc *MerchantController) GetAll(
 	)
 }
 
+
+// Suspend Merchant
+// @Summary Suspend merchant
+// @Tags Merchant
+// @Produce json
+// @Param id path int true "Merchant ID"
+// @Success 200 {object} map[string]interface{}
+// @Router /merchants/{id}/suspend [patch]
 func (mc *MerchantController) Suspend(
 	c *gin.Context,
 ) {
-
 	id, err :=
 		strconv.Atoi(
 			c.Param("id"),
 		)
-
 	if err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
 			"invalid id",
 		)
-
 		return
 	}
 
 	err = mc.service.Suspend(id)
-
 	if err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusInternalServerError,
 			err.Error(),
 		)
-
 		return
 	}
 

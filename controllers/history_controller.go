@@ -16,26 +16,31 @@ type HistoryController struct {
 }
 
 func NewHistoryController() *HistoryController {
-
 	return &HistoryController{
 		service: services.NewHistoryService(),
 	}
 }
 
+
+// Get Transaction History
+// @Summary Get consumer transaction history
+// @Tags Wallet
+// @Security BearerAuth
+// @Accept json
+// @Produce json
+// @Param request body request.HistoryRequest true "History Request"
+// @Success 200 {array} response.HistoryItem
+// @Router /history [post]
 func (hc *HistoryController) GetHistory(
 	c *gin.Context,
 ) {
-
 	var req request.HistoryRequest
-
 	if err := c.ShouldBindJSON(&req); err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
 			"invalid request",
 		)
-
 		return
 	}
 
@@ -49,20 +54,16 @@ func (hc *HistoryController) GetHistory(
 		)
 
 	if err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
 			err.Error(),
 		)
-
 		return
 	}
 
 	var resp []response.HistoryItem
-
 	for _, h := range histories {
-
 		resp = append(
 			resp,
 			response.HistoryItem{

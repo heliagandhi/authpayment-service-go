@@ -17,28 +17,32 @@ type TransactionController struct {
 }
 
 func NewTransactionController() *TransactionController {
-
 	return &TransactionController{
 		service: services.NewTransactionService(),
 	}
 }
 
-// auth payment transaction
+
+// Create Transaction
+// @Summary Initiate transaction
+// @Tags Transaction
+// @Security BearerAuth
+// @Accept json
+// @Produce json
+// @Param request body request.CreateTransactionRequest true "Transaction Request"
+// @Success 200 {object} response.CreateTransactionResponse
+// @Router /transactions [post]
 func (tc *TransactionController) Create(
 	c *gin.Context,
 ) {
-
 	var req request.CreateTransactionRequest
-
 	if err :=
 		c.ShouldBindJSON(&req); err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
 			"invalid request",
 		)
-
 		return
 	}
 
@@ -52,7 +56,6 @@ func (tc *TransactionController) Create(
 		)
 
 	if err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
@@ -79,8 +82,6 @@ func (tc *TransactionController) Create(
 			// ExpiredAt: tx.ExpiredAt.In(loc).Format(time.RFC3339Nano),
 			// CreatedAt: tx.CreatedAt.Format("2006-01-02 15:04:05"),
 			// CreatedAt: tx.CreatedAt.Format(time.RFC3339),
-
-
 		}
 
 	utils.SuccessResponse(
@@ -90,22 +91,27 @@ func (tc *TransactionController) Create(
 	)
 }
 
-// capture transaction
+
+// Capture Transaction
+// @Summary Capture initiated transaction
+// @Tags Transaction
+// @Security BearerAuth
+// @Accept json
+// @Produce json
+// @Param request body request.CaptureTransactionRequest true "Capture Request"
+// @Success 200 {object} response.CaptureTransactionResponse
+// @Router /transactions/capture [post]
 func (tc *TransactionController) Capture(
 	c *gin.Context,
 ) {
-
 	var req request.CaptureTransactionRequest
-
 	if err :=
 		c.ShouldBindJSON(&req); err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
 			"invalid request",
 		)
-
 		return
 	}
 
@@ -119,7 +125,6 @@ func (tc *TransactionController) Capture(
 		)
 
 	if err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
@@ -134,7 +139,6 @@ func (tc *TransactionController) Capture(
 		capturedAtStr = tx.CapturedAt.In(utils.JakartaLocation).Format(time.RFC3339Nano)
 	}
 	// capturedAtStr = tx.CapturedAt.Format(time.RFC3339Nano)
-
 
 	resp :=
 		response.CaptureTransactionResponse{
@@ -154,21 +158,26 @@ func (tc *TransactionController) Capture(
 }
 
 
+// Refund Transaction
+// @Summary Refund captured transaction
+// @Tags Transaction
+// @Security BearerAuth
+// @Accept json
+// @Produce json
+// @Param request body request.RefundTransactionRequest true "Refund Request"
+// @Success 200 {object} response.RefundTransactionResponse
+// @Router /transactions/refund [post]
 func (tc *TransactionController) Refund(
 	c *gin.Context,
 ) {
-
 	var req request.RefundTransactionRequest
-
 	if err :=
 		c.ShouldBindJSON(&req); err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
 			"invalid request",
 		)
-
 		return
 	}
 
@@ -182,7 +191,6 @@ func (tc *TransactionController) Refund(
 		)
 
 	if err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
@@ -220,20 +228,26 @@ func (tc *TransactionController) Refund(
 }
 
 
+// Void Transaction
+// @Summary Void initiated transaction
+// @Tags Transaction
+// @Security BearerAuth
+// @Accept json
+// @Produce json
+// @Param request body request.VoidTransactionRequest true "Void Request"
+// @Success 200 {object} response.VoidTransactionResponse
+// @Router /transactions/void [post]
 func (tc *TransactionController) Void(
 	c *gin.Context,
 ) {
-
 	var req request.VoidTransactionRequest
 	if err :=
 		c.ShouldBindJSON(&req); err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
 			"invalid request",
 		)
-
 		return
 	}
 
@@ -247,13 +261,11 @@ func (tc *TransactionController) Void(
 		)
 
 	if err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
 			err.Error(),
 		)
-
 		return
 	}
 

@@ -1,0 +1,572 @@
+basePath: /api/v1
+definitions:
+  request.BalanceRequest:
+    properties:
+      phone_number:
+        type: string
+    required:
+    - phone_number
+    type: object
+  request.CaptureTransactionRequest:
+    properties:
+      merchant_code:
+        type: string
+      phone_number:
+        type: string
+      reference_no:
+        type: string
+    required:
+    - merchant_code
+    - phone_number
+    - reference_no
+    type: object
+  request.CreateMerchantRequest:
+    properties:
+      merchant_code:
+        type: string
+      name:
+        type: string
+    required:
+    - merchant_code
+    - name
+    type: object
+  request.CreateTransactionRequest:
+    properties:
+      amount:
+        type: number
+      merchant_code:
+        type: string
+      phone_number:
+        type: string
+      reference_no:
+        type: string
+    required:
+    - amount
+    - merchant_code
+    - phone_number
+    - reference_no
+    type: object
+  request.HistoryRequest:
+    properties:
+      end_date:
+        type: string
+      phone_number:
+        type: string
+      start_date:
+        type: string
+    required:
+    - end_date
+    - phone_number
+    - start_date
+    type: object
+  request.LinkageRequest:
+    properties:
+      merchant_code:
+        type: string
+    required:
+    - merchant_code
+    type: object
+  request.LoginRequest:
+    properties:
+      password:
+        type: string
+      username:
+        type: string
+    required:
+    - password
+    - username
+    type: object
+  request.RefundTransactionRequest:
+    properties:
+      amount:
+        type: number
+      merchant_code:
+        type: string
+      phone_number:
+        type: string
+      reference_no:
+        type: string
+    required:
+    - amount
+    - merchant_code
+    - phone_number
+    - reference_no
+    type: object
+  request.RegisterRequest:
+    properties:
+      name:
+        type: string
+      password:
+        type: string
+      phone_number:
+        type: string
+      username:
+        type: string
+    required:
+    - name
+    - password
+    - username
+    type: object
+  request.TopupRequest:
+    properties:
+      amount:
+        type: number
+      phone_number:
+        type: string
+    required:
+    - amount
+    type: object
+  request.VoidTransactionRequest:
+    properties:
+      merchant_code:
+        type: string
+      phone_number:
+        type: string
+      reference_no:
+        type: string
+    required:
+    - merchant_code
+    - phone_number
+    - reference_no
+    type: object
+  response.BalanceResponse:
+    properties:
+      balance:
+        type: number
+      name:
+        type: string
+      phone_number:
+        type: string
+    type: object
+  response.CaptureTransactionResponse:
+    properties:
+      amount:
+        type: number
+      captured_at:
+        type: string
+      created_at:
+        type: string
+      phone_number:
+        type: string
+      reference_no:
+        type: string
+      status:
+        type: string
+    type: object
+  response.CreateTransactionResponse:
+    properties:
+      amount:
+        type: number
+      created_at:
+        type: string
+      expired_at:
+        type: string
+      phone_number:
+        type: string
+      reference_no:
+        type: string
+      status:
+        type: string
+    type: object
+  response.HistoryItem:
+    properties:
+      amount:
+        type: number
+      created_at:
+        type: string
+      type:
+        type: string
+    type: object
+  response.LinkageResponse:
+    properties:
+      merchant_code:
+        type: string
+      status:
+        type: string
+    type: object
+  response.LoginResponse:
+    properties:
+      expired_at:
+        type: string
+      token:
+        type: string
+    type: object
+  response.MerchantResponse:
+    properties:
+      id:
+        type: integer
+      merchant_code:
+        type: string
+      name:
+        type: string
+      status:
+        type: string
+    type: object
+  response.RefundTransactionResponse:
+    properties:
+      amount:
+        type: number
+      captured_at:
+        type: string
+      created_at:
+        type: string
+      phone_number:
+        type: string
+      reference_no:
+        type: string
+      refunded_amount:
+        type: number
+      refunded_at:
+        type: string
+      status:
+        type: string
+    type: object
+  response.RegisterResponse:
+    properties:
+      username:
+        type: string
+    type: object
+  response.TopupResponse:
+    properties:
+      amount:
+        type: number
+      status:
+        type: string
+    type: object
+  response.VoidTransactionResponse:
+    properties:
+      amount:
+        type: number
+      phone_number:
+        type: string
+      reference_no:
+        type: string
+      status:
+        type: string
+      void_at:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: API for Auth Payment System (Consumer, Merchant, Transaction)
+  title: Auth Payment Service API
+  version: "1.0"
+paths:
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Login using username and password
+      parameters:
+      - description: Login Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.LoginResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Login consumer
+      tags:
+      - Auth
+  /auth/logout:
+    post:
+      consumes:
+      - application/json
+      description: Logout and revoke token
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Logout consumer
+      tags:
+      - Auth
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Register new consumer account
+      parameters:
+      - description: Register Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.RegisterResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Register new consumer
+      tags:
+      - Auth
+  /balance:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Balance Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.BalanceRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.BalanceResponse'
+      security:
+      - BearerAuth: []
+      summary: Get consumer balance
+      tags:
+      - Wallet
+  /history:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: History Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.HistoryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/response.HistoryItem'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: Get consumer transaction history
+      tags:
+      - Wallet
+  /linkage:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Linkage Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.LinkageRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.LinkageResponse'
+      security:
+      - BearerAuth: []
+      summary: Link consumer to merchant
+      tags:
+      - Linkage
+  /merchants:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/response.MerchantResponse'
+            type: array
+      summary: Get all merchants
+      tags:
+      - Merchant
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Create Merchant
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.CreateMerchantRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MerchantResponse'
+      summary: Create new merchant
+      tags:
+      - Merchant
+  /merchants/{id}/suspend:
+    patch:
+      parameters:
+      - description: Merchant ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Suspend merchant
+      tags:
+      - Merchant
+  /topup:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Topup Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.TopupRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.TopupResponse'
+      security:
+      - BearerAuth: []
+      summary: Topup consumer balance
+      tags:
+      - Wallet
+  /transactions:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Transaction Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.CreateTransactionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.CreateTransactionResponse'
+      security:
+      - BearerAuth: []
+      summary: Initiate transaction
+      tags:
+      - Transaction
+  /transactions/capture:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Capture Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.CaptureTransactionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.CaptureTransactionResponse'
+      security:
+      - BearerAuth: []
+      summary: Capture initiated transaction
+      tags:
+      - Transaction
+  /transactions/refund:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Refund Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.RefundTransactionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.RefundTransactionResponse'
+      security:
+      - BearerAuth: []
+      summary: Refund captured transaction
+      tags:
+      - Transaction
+  /transactions/void:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Void Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.VoidTransactionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.VoidTransactionResponse'
+      security:
+      - BearerAuth: []
+      summary: Void initiated transaction
+      tags:
+      - Transaction
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

@@ -23,31 +23,35 @@ func NewAuthController() *AuthController {
 	}
 }
 
+
+// Register Consumer
+// @Summary Register new consumer
+// @Description Register new consumer account
+// @Tags Auth
+// @Accept json
+// @Produce json
+// @Param request body request.RegisterRequest true "Register Request"
+// @Success 200 {object} response.RegisterResponse
+// @Failure 400 {object} map[string]interface{}
+// @Router /auth/register [post]
 func (ac *AuthController) Register(c *gin.Context) {
-
 	var req request.RegisterRequest
-
 	if err := c.ShouldBindJSON(&req); err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
 			"invalid request body",
 		)
-
 		return
 	}
 
 	err := ac.authService.Register(req)
-
 	if err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusInternalServerError,
 			err.Error(),
 		)
-
 		return
 	}
 
@@ -62,34 +66,38 @@ func (ac *AuthController) Register(c *gin.Context) {
 	)
 }
 
+
+// Login Consumer
+// @Summary Login consumer
+// @Description Login using username and password
+// @Tags Auth
+// @Accept json
+// @Produce json
+// @Param request body request.LoginRequest true "Login Request"
+// @Success 200 {object} response.LoginResponse
+// @Failure 401 {object} map[string]interface{}
+// @Router /auth/login [post]
 func (ac *AuthController) Login(
 	c *gin.Context,
 ) {
-
 	var req request.LoginRequest
-
 	if err := c.ShouldBindJSON(&req); err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
 			"invalid request body",
 		)
-
 		return
 	}
-
 	token, expiredAt, err :=
 		ac.authService.Login(req)
 
 	if err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusUnauthorized,
 			err.Error(),
 		)
-
 		return
 	}
 
@@ -105,42 +113,43 @@ func (ac *AuthController) Login(
 	)
 }
 
+
+// Logout Consumer
+// @Summary Logout consumer
+// @Description Logout and revoke token
+// @Tags Auth
+// @Security BearerAuth
+// @Accept json
+// @Produce json
+// @Success 200 {object} map[string]interface{}
+// @Router /auth/logout [post]
 func (ac *AuthController) Logout(
 	c *gin.Context,
 ) {
-
-	authHeader :=
-		c.GetHeader("Authorization")
-
-	parts :=
-		strings.Split(authHeader, " ")
+	authHeader := c.GetHeader("Authorization")
+	parts := strings.Split(authHeader, " ")
 
 	if len(parts) != 2 {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusUnauthorized,
 			"invalid token",
 		)
-
 		return
 	}
 
 	tokenString := parts[1]
-
 	err :=
 		ac.authService.Logout(
 			tokenString,
 		)
 
 	if err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusInternalServerError,
 			"logout failed",
 		)
-
 		return
 	}
 

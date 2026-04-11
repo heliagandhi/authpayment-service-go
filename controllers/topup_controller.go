@@ -16,26 +16,31 @@ type TopupController struct {
 }
 
 func NewTopupController() *TopupController {
-
 	return &TopupController{
 		service: services.NewTopupService(),
 	}
 }
 
+
+// Topup Balance
+// @Summary Topup consumer balance
+// @Tags Wallet
+// @Security BearerAuth
+// @Accept json
+// @Produce json
+// @Param request body request.TopupRequest true "Topup Request"
+// @Success 200 {object} response.TopupResponse
+// @Router /topup [post]
 func (tc *TopupController) Topup(
 	c *gin.Context,
 ) {
-
 	var req request.TopupRequest
-
 	if err := c.ShouldBindJSON(&req); err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
 			"invalid request",
 		)
-
 		return
 	}
 
@@ -50,13 +55,11 @@ func (tc *TopupController) Topup(
 		)
 
 	if err != nil {
-
 		utils.ErrorResponse(
 			c,
 			http.StatusInternalServerError,
 			err.Error(),
 		)
-
 		return
 	}
 
