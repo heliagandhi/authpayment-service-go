@@ -55,8 +55,8 @@ func InitTables() {
 		    merchant_code VARCHAR(50) UNIQUE NOT NULL,
 		    status VARCHAR(20) NOT NULL 
 		        CHECK (status IN ('ACTIVE','SUSPENDED')),
-		    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-		    updated_at TIMESTAMP NULL
+		    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+		    updated_at TIMESTAMPTZ NULL
 		);
 		`,
 
@@ -71,9 +71,9 @@ func InitTables() {
 		    balance NUMERIC(15,2) DEFAULT 0,
 		    status VARCHAR(20) NOT NULL 
 		        CHECK (status IN ('ACTIVE','CLOSED')),
-		    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-		    updated_at TIMESTAMP NULL,
-		    deleted_at TIMESTAMP NULL
+		    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+		    updated_at TIMESTAMPTZ NULL,
+		    deleted_at TIMESTAMPTZ NULL
 		);
 		`,
 
@@ -83,9 +83,9 @@ func InitTables() {
 		    id SERIAL PRIMARY KEY,
 		    consumer_id INT NOT NULL,
 		    token TEXT NOT NULL,
-		    expired_at TIMESTAMP NOT NULL,
-		    revoked_at TIMESTAMP NULL,
-		    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+		    expired_at TIMESTAMPTZ NOT NULL,
+		    revoked_at TIMESTAMPTZ NULL,
+		    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
 		    CONSTRAINT fk_session_consumer
 		        FOREIGN KEY (consumer_id)
 		        REFERENCES consumer(id)
@@ -100,8 +100,8 @@ func InitTables() {
 		    merchant_id INT NOT NULL,
 		    status VARCHAR(20) NOT NULL
 		        CHECK (status IN ('LINKED','UNLINKED')),
-		    linked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-		    unlinked_at TIMESTAMP NULL,
+		    linked_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+		    unlinked_at TIMESTAMPTZ NULL,
 		    CONSTRAINT fk_linkage_consumer
 		        FOREIGN KEY (consumer_id)
 		        REFERENCES consumer(id),
@@ -130,13 +130,13 @@ func InitTables() {
 		            'REFUNDED',
 		            'VOID'
 		        )),
-		    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-			captured_at TIMESTAMP NULL,
-			refunded_at TIMESTAMP NULL,
-			voided_at TIMESTAMP NULL,
-		    updated_at TIMESTAMP NULL,
-			expired_at TIMESTAMP NOT NULL,
-		    deleted_at TIMESTAMP NULL,
+		    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+			captured_at TIMESTAMPTZ NULL,
+			refunded_at TIMESTAMPTZ NULL,
+			voided_at TIMESTAMPTZ NULL,
+		    updated_at TIMESTAMPTZ NULL,
+			expired_at TIMESTAMPTZ NOT NULL,
+		    deleted_at TIMESTAMPTZ NULL,
 		    CONSTRAINT fk_transaction_consumer
 		        FOREIGN KEY (consumer_id)
 		        REFERENCES consumer(id),
@@ -157,7 +157,7 @@ func InitTables() {
 		    amount NUMERIC(15,2) NOT NULL,
 		    balance_before NUMERIC(15,2) NOT NULL,
 		    balance_after NUMERIC(15,2) NOT NULL,
-		    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+		    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
 		    CONSTRAINT fk_history_consumer
 		        FOREIGN KEY (consumer_id)
 		        REFERENCES consumer(id),
@@ -175,8 +175,8 @@ func InitTables() {
 		    amount NUMERIC(15,2) NOT NULL,
 		    status VARCHAR(20) NOT NULL
 		        CHECK (status IN ('SUCCESS','FAILED')),
-		    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-		    updated_at TIMESTAMP NULL,
+		    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+		    updated_at TIMESTAMPTZ NULL,
 		    CONSTRAINT fk_topup_consumer
 		        FOREIGN KEY (consumer_id)
 		        REFERENCES consumer(id)
