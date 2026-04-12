@@ -14,15 +14,15 @@ var DB *sql.DB
 func ConnectDB() {
 
 	connStr := os.Getenv("DATABASE_URL")
-
 	if connStr == "" {
-		log.Println("Using local database")
-
-		connStr = "host=localhost port=5432 user=postgres password=admin dbname=authpayment sslmode=disable"
+		log.Println("DATABASE_URL not found, using local database")
+		connStr =
+			"host=localhost port=5432 user=postgres password=admin dbname=authpayment sslmode=disable"
+	} else {
+		log.Println("Using Railway database")
 	}
 
 	var err error
-
 	DB, err = sql.Open("postgres", connStr)
 	if err != nil {
 		log.Fatal("Database connection error:", err)
@@ -37,9 +37,7 @@ func ConnectDB() {
 	if err != nil {
 		log.Fatal("Database not reachable:", err)
 	}
-
 	log.Println("Database connected")
-
 	InitTables()
 }
 
@@ -185,13 +183,10 @@ func InitTables() {
 	}
 
 	for _, q := range queries {
-
 		_, err := DB.Exec(q)
-
 		if err != nil {
 			log.Fatal("Error creating table:", err)
 		}
 	}
-
 	log.Println("All tables ensured (created if not exists)")
 }
