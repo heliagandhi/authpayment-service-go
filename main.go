@@ -18,15 +18,16 @@ import (
 	"authpayment-service-go/config"
 	"authpayment-service-go/routes"
 
+	docs "authpayment-service-go/docs"
+
 	"github.com/gin-gonic/gin"
 	"github.com/joho/godotenv"
 )
 
 func main() {
 
-	// LOAD .env (WAJIB UNTUK LOCAL)
+	// LOAD .env
 	err := godotenv.Load()
-
 	if err != nil {
 		log.Println(".env file not found")
 	}
@@ -34,9 +35,23 @@ func main() {
 	// Connect Database
 	config.ConnectDB()
 
+	baseURL := os.Getenv("BASE_URL")
+
+	if baseURL == "" {
+		baseURL = "localhost:8080"
+	}
+
+	docs.SwaggerInfo.Host = baseURL
+
+	// Set scheme
+	scheme := "http"
+	if os.Getenv("RAILWAY_ENVIRONMENT") != "" {
+		scheme = "https"
+	}
+	docs.SwaggerInfo.Schemes = []string{scheme}
+
 	// Setup Gin Mode
 	mode := os.Getenv("GIN_MODE")
-
 	if mode == "" {
 		gin.SetMode(gin.DebugMode)
 	} else {
@@ -48,7 +63,6 @@ func main() {
 
 	// Get PORT
 	port := os.Getenv("PORT")
-
 	if port == "" {
 		port = "8080"
 	}

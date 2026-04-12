@@ -439,6 +439,51 @@ const docTemplate = `{
                 }
             }
         },
+        "/transactions/inquiry": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Check transaction status by reference number",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Transaction"
+                ],
+                "summary": "Inquiry Transaction",
+                "parameters": [
+                    {
+                        "description": "Inquiry Request",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/request.InquiryTransactionRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/response.InquiryTransactionResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/response.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
         "/transactions/refund": {
             "post": {
                 "security": [
@@ -600,6 +645,25 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "start_date": {
+                    "type": "string"
+                }
+            }
+        },
+        "request.InquiryTransactionRequest": {
+            "type": "object",
+            "required": [
+                "merchant_code",
+                "phone_number",
+                "reference_no"
+            ],
+            "properties": {
+                "merchant_code": {
+                    "type": "string"
+                },
+                "phone_number": {
+                    "type": "string"
+                },
+                "reference_no": {
                     "type": "string"
                 }
             }
@@ -768,6 +832,17 @@ const docTemplate = `{
                 }
             }
         },
+        "response.ErrorResponse": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                }
+            }
+        },
         "response.HistoryItem": {
             "type": "object",
             "properties": {
@@ -777,7 +852,39 @@ const docTemplate = `{
                 "created_at": {
                     "type": "string"
                 },
+                "reference_no": {
+                    "type": "string"
+                },
                 "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "response.InquiryTransactionResponse": {
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "captured_at": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "phone_number": {
+                    "type": "string"
+                },
+                "reference_no": {
+                    "type": "string"
+                },
+                "refunded_at": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "voided_at": {
                     "type": "string"
                 }
             }
@@ -796,10 +903,13 @@ const docTemplate = `{
         "response.LoginResponse": {
             "type": "object",
             "properties": {
+                "access_token": {
+                    "type": "string"
+                },
                 "expired_at": {
                     "type": "string"
                 },
-                "token": {
+                "token_type": {
                     "type": "string"
                 }
             }

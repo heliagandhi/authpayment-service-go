@@ -22,7 +22,6 @@ func NewTransactionController() *TransactionController {
 	}
 }
 
-
 // Create Transaction
 // @Summary Initiate transaction
 // @Tags Transaction
@@ -76,8 +75,8 @@ func (tc *TransactionController) Create(
 			Status:      tx.Status,
 			Amount:      tx.Amount,
 			PhoneNumber: phoneNumber,
-			CreatedAt: tx.CreatedAt.In(utils.JakartaLocation).Format(time.RFC3339Nano),
-			ExpiredAt: tx.ExpiredAt.In(utils.JakartaLocation).Format(time.RFC3339Nano),
+			CreatedAt:   tx.CreatedAt.In(utils.JakartaLocation).Format(time.RFC3339Nano),
+			ExpiredAt:   tx.ExpiredAt.In(utils.JakartaLocation).Format(time.RFC3339Nano),
 			// CreatedAt: tx.CreatedAt.In(loc).Format(time.RFC3339Nano),
 			// ExpiredAt: tx.ExpiredAt.In(loc).Format(time.RFC3339Nano),
 			// CreatedAt: tx.CreatedAt.Format("2006-01-02 15:04:05"),
@@ -90,7 +89,6 @@ func (tc *TransactionController) Create(
 		resp,
 	)
 }
-
 
 // Capture Transaction
 // @Summary Capture initiated transaction
@@ -146,8 +144,8 @@ func (tc *TransactionController) Capture(
 			Status:      tx.Status,
 			Amount:      tx.Amount,
 			PhoneNumber: phoneNumber,
-			CreatedAt: tx.CreatedAt.In(utils.JakartaLocation).Format(time.RFC3339Nano),
-			CapturedAt: capturedAtStr,
+			CreatedAt:   tx.CreatedAt.In(utils.JakartaLocation).Format(time.RFC3339Nano),
+			CapturedAt:  capturedAtStr,
 		}
 
 	utils.SuccessResponse(
@@ -156,7 +154,6 @@ func (tc *TransactionController) Capture(
 		resp,
 	)
 }
-
 
 // Refund Transaction
 // @Summary Refund captured transaction
@@ -206,11 +203,11 @@ func (tc *TransactionController) Refund(
 	}
 	resp :=
 		response.RefundTransactionResponse{
-			ReferenceNo: tx.ReferenceNo,
-			Status:      tx.Status,
-			Amount:      tx.Amount,
+			ReferenceNo:    tx.ReferenceNo,
+			Status:         tx.Status,
+			Amount:         tx.Amount,
 			RefundedAmount: tx.RefundedAmount,
-			PhoneNumber: phone,
+			PhoneNumber:    phone,
 			CreatedAt: tx.CreatedAt.
 				In(utils.JakartaLocation).
 				Format(time.RFC3339Nano),
@@ -226,7 +223,6 @@ func (tc *TransactionController) Refund(
 		resp,
 	)
 }
-
 
 // Void Transaction
 // @Summary Void initiated transaction
@@ -279,7 +275,7 @@ func (tc *TransactionController) Void(
 			Status:      tx.Status,
 			Amount:      tx.Amount,
 			PhoneNumber: phoneNumber,
-			VoidAt: voidedAtStr,
+			VoidAt:      voidedAtStr,
 		}
 
 	utils.SuccessResponse(
@@ -288,7 +284,6 @@ func (tc *TransactionController) Void(
 		resp,
 	)
 }
-
 
 // Inquiry godoc
 // @Summary Inquiry Transaction
@@ -299,7 +294,7 @@ func (tc *TransactionController) Void(
 // @Security BearerAuth
 // @Param request body request.InquiryTransactionRequest true "Inquiry Request"
 // @Success 200 {object} response.InquiryTransactionResponse
-// @Failure 400 {object} utils.ErrorResponse
+// @Failure 400 {object} response.ErrorResponse
 // @Router /transactions/inquiry [post]
 func (tc *TransactionController) Inquiry(
 	c *gin.Context,
@@ -372,10 +367,9 @@ func (tc *TransactionController) Inquiry(
 
 			PhoneNumber: phoneNumber,
 
-			CreatedAt:
-				tx.CreatedAt.
-					In(utils.JakartaLocation).
-					Format(time.RFC3339Nano),
+			CreatedAt: tx.CreatedAt.
+				In(utils.JakartaLocation).
+				Format(time.RFC3339Nano),
 
 			CapturedAt: capturedAtStr,
 			RefundedAt: refundedAtStr,

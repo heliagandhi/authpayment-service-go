@@ -1,6 +1,10 @@
 package utils
 
-import "github.com/gin-gonic/gin"
+import (
+	"authpayment-service-go/response"
+
+	"github.com/gin-gonic/gin"
+)
 
 func SuccessResponse(
 	c *gin.Context,
@@ -20,9 +24,8 @@ func ErrorResponse(
 	code int,
 	message string,
 ) {
-
-	c.JSON(code, gin.H{
-		"status":  "error",
-		"message": message,
+	c.JSON(code, response.ErrorResponse{
+		Status:  "error",
+		Message: message,
 	})
 }
