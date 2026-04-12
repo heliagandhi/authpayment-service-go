@@ -28,7 +28,7 @@ func (s *MerchantService) Create(
 	if err == nil && existing != nil {
 
 		return nil, fmt.Errorf(
-			"merchant already exists",
+			"Merchant Already Exists",
 		)
 	}
 

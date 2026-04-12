@@ -56,7 +56,7 @@ func (s *TopupService) Topup(
 	if phoneNumber != "" &&
 	phoneNumber != consumer.PhoneNumber {
 	return nil,
-		fmt.Errorf("phone number mismatch")
+		fmt.Errorf("Phone Number Mismatch")
 }
 
 	oldBalance := consumer.Balance

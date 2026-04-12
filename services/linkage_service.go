@@ -36,7 +36,7 @@ func (s *LinkageService) LinkMerchant(
 	if err != nil {
 
 		return nil,
-			fmt.Errorf("merchant not found")
+			fmt.Errorf("Merchant Not Found")
 	}
 
 	// Check merchant active
@@ -45,7 +45,7 @@ func (s *LinkageService) LinkMerchant(
 		models.MerchantActive {
 
 		return nil,
-			fmt.Errorf("merchant suspended")
+			fmt.Errorf("Merchant Suspended")
 	}
 
 	// Check duplicate linkage
@@ -59,7 +59,7 @@ func (s *LinkageService) LinkMerchant(
 	if err == nil && existing != nil {
 
 		return nil,
-			fmt.Errorf("already linked")
+			fmt.Errorf("Already Linked Successfully")
 	}
 
 	if err != sql.ErrNoRows && err != nil {

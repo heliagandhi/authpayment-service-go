@@ -48,7 +48,7 @@ func (s *TransactionService) Create(
 	if consumer.PhoneNumber != req.PhoneNumber {
 
 		return nil, "",
-			fmt.Errorf("phone number mismatch")
+			fmt.Errorf("Phone Number Mismatch")
 	}
 
 	// STEP 2 — GET MERCHANT
@@ -61,7 +61,7 @@ func (s *TransactionService) Create(
 	if err != nil {
 
 		return nil, "",
-			fmt.Errorf("merchant not found")
+			fmt.Errorf("Merchant Not Found")
 	}
 
 	// VALIDASI STATUS
@@ -69,7 +69,7 @@ func (s *TransactionService) Create(
 	if merchant.Status != models.MerchantActive {
 
 		return nil, "",
-			fmt.Errorf("merchant suspended")
+			fmt.Errorf("Merchant Suspended")
 	}
 
 	// STEP 3 — CREATE TRANSACTION
@@ -136,13 +136,13 @@ func (s *TransactionService) Capture(
 		)
 
 	if err != nil {
-		return nil, "", fmt.Errorf("merchant not found")
+		return nil, "", fmt.Errorf("Merchant Not Found")
 	}
 
 	if merchant.ID != txData.MerchantID {
 
 		return nil, "", fmt.Errorf(
-			"invalid merchant",
+			"Invalid Merchant",
 		)
 	}
 
@@ -160,7 +160,7 @@ func (s *TransactionService) Capture(
 	if consumer.PhoneNumber != req.PhoneNumber {
 
 		return nil, "", fmt.Errorf(
-			"phone number mismatch",
+			"Phone Number Mismatch",
 		)
 	}
 
@@ -168,7 +168,7 @@ func (s *TransactionService) Capture(
 	if txData.ConsumerID != consumerID {
 
 		return nil, "", fmt.Errorf(
-			"transaction not permitted",
+			"Transaction Not Permitted",
 		)
 	}
 
@@ -176,7 +176,7 @@ func (s *TransactionService) Capture(
 	if txData.Status != models.TransactionInitiated {
 
 		return nil, "", fmt.Errorf(
-			"transaction not initiated",
+			"Transaction Not Initiated",
 		)
 	}
 
@@ -184,7 +184,7 @@ func (s *TransactionService) Capture(
 	if time.Now().After(txData.ExpiredAt) {
 
 		return nil, "", fmt.Errorf(
-			"transaction expired",
+			"Transaction Expired",
 		)
 	}
 
@@ -192,7 +192,7 @@ func (s *TransactionService) Capture(
 	if consumer.Balance < txData.Amount {
 
 		return nil, "", fmt.Errorf(
-			"insufficient balance",
+			"Insufficient Balance",
 		)
 	}
 
@@ -317,13 +317,13 @@ func (s *TransactionService) Refund(
 		)
 
 	if err != nil {
-		return nil, "", fmt.Errorf("merchant not found")
+		return nil, "", fmt.Errorf("Merchant Not Found")
 	}
 
 	if merchant.ID != txData.MerchantID {
 
 		return nil, "", fmt.Errorf(
-			"invalid merchant",
+			"Invalid Merchant",
 		)
 	}
 
@@ -341,7 +341,7 @@ func (s *TransactionService) Refund(
 	if consumer.PhoneNumber != req.PhoneNumber {
 
 		return nil, "", fmt.Errorf(
-			"phone number mismatch",
+			"Phone Number Mismatch",
 		)
 	}
 
@@ -351,7 +351,7 @@ func (s *TransactionService) Refund(
 		txData.Status != models.TransactionReserveRefund {
 
 		return nil, "", fmt.Errorf(
-			"transaction not refundable",
+			"Transaction Not Refundable",
 		)
 	}
 
@@ -363,7 +363,7 @@ func (s *TransactionService) Refund(
 	if totalRefund > txData.Amount {
 
 		return nil, "", fmt.Errorf(
-			"refund amount exceeds transaction amount",
+			"Refund Amount Exceeds Transaction Amount",
 		)
 	}
 
@@ -508,13 +508,13 @@ func (s *TransactionService) Void(
 
 	if err != nil {
 		return nil, "",
-			fmt.Errorf("merchant not found")
+			fmt.Errorf("Merchant Not Found")
 	}
 
 	if merchant.ID != txData.MerchantID {
 
 		return nil, "",
-			fmt.Errorf("invalid merchant")
+			fmt.Errorf("Invalid Merchant")
 	}
 
 	// VALIDASI CONSUMER
@@ -533,7 +533,7 @@ func (s *TransactionService) Void(
 	if consumer.PhoneNumber != req.PhoneNumber {
 
 		return nil, "",
-			fmt.Errorf("phone number mismatch")
+			fmt.Errorf("Phone Number Mismatch")
 	}
 
 	// VALIDASI OWNER
@@ -541,7 +541,7 @@ func (s *TransactionService) Void(
 	if txData.ConsumerID != consumerID {
 
 		return nil, "",
-			fmt.Errorf("transaction not permitted")
+			fmt.Errorf("Transaction Not Permitted")
 	}
 
 	// VALIDASI STATUS
@@ -550,7 +550,7 @@ func (s *TransactionService) Void(
 		models.TransactionInitiated {
 
 		return nil, "",
-			fmt.Errorf("only initiated transaction can be voided")
+			fmt.Errorf("Only Initiated Transaction can be Voided")
 	}
 
 	// UPDATE STATUS
@@ -627,14 +627,14 @@ func (s *TransactionService) Inquiry(
 
 	if err != nil {
 		return nil, "", fmt.Errorf(
-			"merchant not found",
+			"Merchant Not Found",
 		)
 	}
 
 	if merchant.ID != txData.MerchantID {
 
 		return nil, "", fmt.Errorf(
-			"invalid merchant",
+			"Invalid Merchant",
 		)
 	}
 
@@ -652,7 +652,7 @@ func (s *TransactionService) Inquiry(
 	if consumer.PhoneNumber != req.PhoneNumber {
 
 		return nil, "", fmt.Errorf(
-			"phone number mismatch",
+			"Phone Number Mismatch",
 		)
 	}
 
@@ -660,7 +660,7 @@ func (s *TransactionService) Inquiry(
 	if txData.ConsumerID != consumerID {
 
 		return nil, "", fmt.Errorf(
-			"transaction not permitted",
+			"Transaction Not Permitted",
 		)
 	}
 

@@ -37,7 +37,7 @@ func (s *BalanceService) GetBalance(
 	if consumer.PhoneNumber != phoneNumber {
 
 		return nil,
-			fmt.Errorf("phone number mismatch")
+			fmt.Errorf("Phone Number Mismatch")
 	}
 
 	return consumer, nil

@@ -39,7 +39,8 @@ func (mc *MerchantController) Create(
 		utils.ErrorResponse(
 			c,
 			http.StatusInternalServerError,
-			err.Error(),
+			// err.Error(),
+			"Mandatory Request body",
 		)
 		return
 	}

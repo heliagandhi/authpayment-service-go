@@ -43,7 +43,7 @@ func (s *HistoryService) GetHistory(
 	if consumer.PhoneNumber != req.PhoneNumber {
 
 		return nil,
-			fmt.Errorf("phone number mismatch")
+			fmt.Errorf("Phone Number Mismatch")
 	}
 
 	// PARSE DATE
@@ -57,7 +57,7 @@ func (s *HistoryService) GetHistory(
 	if err != nil {
 
 		return nil,
-			fmt.Errorf("invalid start_date format")
+			fmt.Errorf("Invalid start_date Format")
 	}
 
 	end, err :=
@@ -69,7 +69,7 @@ func (s *HistoryService) GetHistory(
 	if err != nil {
 
 		return nil,
-			fmt.Errorf("invalid end_date format")
+			fmt.Errorf("Invalid end_date Format")
 	}
 
 	// VALIDASI RANGE
@@ -77,7 +77,7 @@ func (s *HistoryService) GetHistory(
 	if end.Before(start) {
 
 		return nil,
-			fmt.Errorf("end_date before start_date")
+			fmt.Errorf("end_date Before start_date")
 	}
 
 	// max 1 month
@@ -85,7 +85,7 @@ func (s *HistoryService) GetHistory(
 	if end.Sub(start).Hours() > 24*31 {
 
 		return nil,
-			fmt.Errorf("maximum range 1 month")
+			fmt.Errorf("Maximum Range 1 Month")
 	}
 
 	// QUERY REPOSITORY
