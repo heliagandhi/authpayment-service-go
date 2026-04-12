@@ -601,3 +601,70 @@ func (s *TransactionService) Void(
 		consumer.PhoneNumber,
 		nil
 }
+
+
+// inquiry transaction
+func (s *TransactionService) Inquiry(
+	req request.InquiryTransactionRequest,
+	consumerID int,
+) (*models.Transaction, string, error) {
+
+	// GET TRANSACTION
+	txData, err :=
+		s.transactionRepo.GetByReference(
+			req.ReferenceNo,
+		)
+
+	if err != nil {
+		return nil, "", err
+	}
+
+	// VALIDASI MERCHANT
+	merchant, err :=
+		s.merchantRepo.GetByCode(
+			req.MerchantCode,
+		)
+
+	if err != nil {
+		return nil, "", fmt.Errorf(
+			"merchant not found",
+		)
+	}
+
+	if merchant.ID != txData.MerchantID {
+
+		return nil, "", fmt.Errorf(
+			"invalid merchant",
+		)
+	}
+
+	// VALIDASI CONSUMER
+	consumer, err :=
+		s.consumerRepo.GetByID(
+			consumerID,
+		)
+
+	if err != nil {
+		return nil, "", err
+	}
+
+	// VALIDASI PHONE
+	if consumer.PhoneNumber != req.PhoneNumber {
+
+		return nil, "", fmt.Errorf(
+			"phone number mismatch",
+		)
+	}
+
+	// VALIDASI OWNER
+	if txData.ConsumerID != consumerID {
+
+		return nil, "", fmt.Errorf(
+			"transaction not permitted",
+		)
+	}
+
+	return txData,
+		consumer.PhoneNumber,
+		nil
+}

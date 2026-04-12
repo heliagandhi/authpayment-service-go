@@ -63,7 +63,7 @@ func SetupRouter() *gin.Engine {
 	topupController :=
 		controllers.NewTopupController()
 	api.POST(
-		"/topup",
+		"/tranfers-in",
 		middleware.JWTMiddleware(),
 		topupController.Topup,
 	)
@@ -105,6 +105,11 @@ func SetupRouter() *gin.Engine {
 		"/transactions/void",
 		middleware.JWTMiddleware(),
 		transactionController.Void,
+	)
+	api.POST(
+		"/transactions/inquiry",
+		middleware.JWTMiddleware(),
+		transactionController.Inquiry,
 	)
 
 	protected := api.Group("/")

@@ -19,8 +19,9 @@ func GenerateJWT(
 			fmt.Errorf("JWT_SECRET not set")
 	}
 
+	// set expired session
 	expiredAt := time.Now().
-		Add(5 * time.Minute)
+		Add(10 * time.Minute)
 
 	claims := jwt.MapClaims{
 		"consumer_id": consumerID,

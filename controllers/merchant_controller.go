@@ -68,7 +68,7 @@ func (mc *MerchantController) Create(
 
 	utils.SuccessResponse(
 		c,
-		"merchant created",
+		"Merchant Created Successfully",
 		resp,
 	)
 }
@@ -107,7 +107,7 @@ func (mc *MerchantController) GetAll(
 
 	utils.SuccessResponse(
 		c,
-		"success",
+		"Successfully",
 		resp,
 	)
 }
@@ -148,7 +148,7 @@ func (mc *MerchantController) Suspend(
 
 	utils.SuccessResponse(
 		c,
-		"merchant suspended",
+		"Merchant Suspended",
 		"",
 	)
 }

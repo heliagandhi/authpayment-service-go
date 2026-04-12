@@ -50,13 +50,16 @@ func (r *HistoryRepository) GetByConsumer(
 
 	query := `
 	SELECT
-	    type,
-	    amount,
-	    created_at
-	FROM transaction_histories
-	WHERE consumer_id = $1
-	AND created_at BETWEEN $2 AND $3
-	ORDER BY created_at DESC
+	    COALESCE(t.reference_no, 'TOPUP'),
+	    h.type,
+	    h.amount,
+	    h.created_at
+	FROM transaction_histories h
+	LEFT JOIN transactions t
+	    ON h.transaction_id = t.id
+	WHERE h.consumer_id = $1
+	AND h.created_at BETWEEN $2 AND $3
+	ORDER BY h.created_at DESC
 	`
 
 	rows, err := config.DB.Query(
@@ -79,6 +82,7 @@ func (r *HistoryRepository) GetByConsumer(
 		var h models.TransactionHistory
 
 		err := rows.Scan(
+			&h.ReferenceNo,
 			&h.Type,
 			&h.Amount,
 			&h.CreatedAt,
@@ -88,8 +92,7 @@ func (r *HistoryRepository) GetByConsumer(
 			return nil, err
 		}
 
-		histories =
-			append(histories, h)
+		histories = append(histories, h)
 	}
 
 	return histories, nil

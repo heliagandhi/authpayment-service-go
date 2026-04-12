@@ -34,13 +34,17 @@ func NewHistoryController() *HistoryController {
 func (hc *HistoryController) GetHistory(
 	c *gin.Context,
 ) {
+
 	var req request.HistoryRequest
+
 	if err := c.ShouldBindJSON(&req); err != nil {
+
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
-			"invalid request",
+			"Invalid Request",
 		)
+
 		return
 	}
 
@@ -54,21 +58,26 @@ func (hc *HistoryController) GetHistory(
 		)
 
 	if err != nil {
+
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
 			err.Error(),
 		)
+
 		return
 	}
 
-	var resp []response.HistoryItem
+	var items []response.HistoryItem
+
 	for _, h := range histories {
-		resp = append(
-			resp,
+
+		items = append(
+			items,
 			response.HistoryItem{
-				Type:      h.Type,
-				Amount:    h.Amount,
+				ReferenceNo: h.ReferenceNo,
+				Type:        h.Type,
+				Amount:      h.Amount,
 				CreatedAt: h.CreatedAt.Format(
 					"2006-01-02 15:04:05",
 				),
@@ -76,9 +85,15 @@ func (hc *HistoryController) GetHistory(
 		)
 	}
 
+	resp :=
+		response.HistoryResponse{
+			PhoneNumber: req.PhoneNumber,
+			Data:         items,
+		}
+
 	utils.SuccessResponse(
 		c,
-		"history retrieved",
+		"History Retrieved Successfully",
 		resp,
 	)
 }

@@ -71,7 +71,7 @@ func (tc *TopupController) Topup(
 
 	utils.SuccessResponse(
 		c,
-		"topup success",
+		"Tranfers In Successfully",
 		resp,
 	)
 }

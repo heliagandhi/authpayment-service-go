@@ -55,10 +55,7 @@ func (s *AuthService) Login(
 	req request.LoginRequest,
 ) (string, time.Time, error) {
 
-	consumer, err :=
-		s.consumerRepo.GetByUsername(
-			req.Username,
-		)
+	consumer, err := s.consumerRepo.GetByUsername(req.Username,)
 
 	if err != nil {
 		return "", time.Time{},
@@ -67,10 +64,11 @@ func (s *AuthService) Login(
 			)
 	}
 
-	if !utils.CheckPassword(
-		req.Password,
-		consumer.PasswordHash,
-	) {
+	if consumer == nil {
+		return "", time.Time{}, fmt.Errorf("invalid username or password")
+	}
+
+	if !utils.CheckPassword(req.Password,consumer.PasswordHash,) {
 		return "", time.Time{},
 			fmt.Errorf(
 				"invalid username or password",

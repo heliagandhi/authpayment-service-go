@@ -5,6 +5,7 @@ import "time"
 type TransactionHistory struct {
 	ID               int
 	ConsumerID       int
+	ReferenceNo 	 string
 	TransactionID    *int
 	Type             string
 	Amount           float64

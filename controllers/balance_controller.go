@@ -39,7 +39,7 @@ func (bc *BalanceController) GetBalance(
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
-			"invalid request",
+			"Invalid Request",
 		)
 		return
 	}
@@ -71,7 +71,7 @@ func (bc *BalanceController) GetBalance(
 
 	utils.SuccessResponse(
 		c,
-		"balance retrieved",
+		"Balance Retrieved Successfully",
 		resp,
 	)
 }

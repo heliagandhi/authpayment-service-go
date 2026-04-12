@@ -5,6 +5,7 @@ type RegisterResponse struct {
 }
 
 type LoginResponse struct {
-	Token     string `json:"token"`
+	Token     string `json:"access_token"`
+	TokenType string `json:"token_type"`
 	ExpiredAt string `json:"expired_at"`
 }

@@ -9,7 +9,7 @@ func SuccessResponse(
 ) {
 
 	c.JSON(200, gin.H{
-		"status":  "success",
+		"status":  "200",
 		"message": message,
 		"data":    data,
 	})

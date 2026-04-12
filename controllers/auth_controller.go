@@ -61,7 +61,7 @@ func (ac *AuthController) Register(c *gin.Context) {
 
 	utils.SuccessResponse(
 		c,
-		"consumer registered successfully",
+		"Consumer Registered Successfully",
 		resp,
 	)
 }
@@ -103,12 +103,13 @@ func (ac *AuthController) Login(
 
 	resp := response.LoginResponse{
 		Token:     token,
+		TokenType: "Bearer",
 		ExpiredAt: expiredAt.Format(time.RFC3339),
 	}
 
 	utils.SuccessResponse(
 		c,
-		"login success",
+		"Login Successfully",
 		resp,
 	)
 }
@@ -133,29 +134,28 @@ func (ac *AuthController) Logout(
 		utils.ErrorResponse(
 			c,
 			http.StatusUnauthorized,
-			"invalid token",
+			"Invalid Token",
 		)
 		return
 	}
 
 	tokenString := parts[1]
-	err :=
+	logoutEerr :=
 		ac.authService.Logout(
 			tokenString,
 		)
-
-	if err != nil {
+	if logoutEerr != nil {
 		utils.ErrorResponse(
 			c,
 			http.StatusInternalServerError,
-			"logout failed",
+			"Logout Failed",
 		)
 		return
 	}
 
 	utils.SuccessResponse(
 		c,
-		"logout success",
-		nil,
+		"Logout Successfully",
+		"",
 	)
 }

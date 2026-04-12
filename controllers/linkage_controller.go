@@ -39,7 +39,7 @@ func (lc *LinkageController) LinkMerchant(
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
-			"invalid request",
+			"Invalid Request",
 		)
 		return
 	}
@@ -70,7 +70,7 @@ func (lc *LinkageController) LinkMerchant(
 
 	utils.SuccessResponse(
 		c,
-		"merchant linked",
+		"Merchant Linked Successfully",
 		resp,
 	)
 }
