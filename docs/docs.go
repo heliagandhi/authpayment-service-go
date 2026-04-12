@@ -340,7 +340,7 @@ const docTemplate = `{
                 }
             }
         },
-        "/topup": {
+        "/tranfers-in": {
             "post": {
                 "security": [
                     {

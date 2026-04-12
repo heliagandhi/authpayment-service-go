@@ -334,7 +334,7 @@
                 }
             }
         },
-        "/topup": {
+        "/tranfers-in": {
             "post": {
                 "security": [
                     {

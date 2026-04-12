@@ -498,7 +498,7 @@ paths:
       summary: Suspend merchant
       tags:
       - Merchant
-  /topup:
+  /tranfers-in:
     post:
       consumes:
       - application/json
