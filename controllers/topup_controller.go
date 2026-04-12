@@ -30,7 +30,7 @@ func NewTopupController() *TopupController {
 // @Produce json
 // @Param request body request.TopupRequest true "Topup Request"
 // @Success 200 {object} response.TopupResponse
-// @Router /topup [post]
+// @Router /tranfers-in [post]
 func (tc *TopupController) Topup(
 	c *gin.Context,
 ) {
