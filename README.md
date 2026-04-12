@@ -23,7 +23,6 @@ Project ini dibuat menggunakan:
 - Register Consumer
 - Login Consumer (JWT Token)
 - Logout Consumer
-- Get Profile Consumer
 
 ## Merchant
 
@@ -47,6 +46,7 @@ Project ini dibuat menggunakan:
 - Capture Transaction
 - Refund Transaction (Partial / Full)
 - Void Transaction
+- Inquiry Transaction
 
 ---
 
@@ -70,6 +70,8 @@ authpayment-service-go/
 │   └── database.go
 │
 ├── controllers/
+│
+├── docs/
 │
 ├── middleware/
 │
@@ -208,7 +210,7 @@ Request:
 {
   "name": "Helia Gandhi",
   "username": "helia",
-  "password": "password123",
+  "password": "admin1",
   "phone_number": "085100000001"
 }
 ```
@@ -217,8 +219,11 @@ Response:
 
 ```json
 {
-  "status": "success",
-  "message": "consumer registered successfully"
+  "data": {
+    "username": "helia"
+  },
+  "message": "Consumer Registered Successfully",
+  "status": "200"
 }
 ```
 
@@ -235,7 +240,7 @@ Request:
 ```json
 {
   "username": "helia",
-  "password": "password123"
+  "password": "admin1"
 }
 ```
 
@@ -243,11 +248,13 @@ Response:
 
 ```json
 {
-  "status": "success",
   "data": {
-    "token": "...",
-    "expired_at": "..."
-  }
+    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb25zdW1lcl9pZCI6MSwiZXhwIjoxNzc1OTc5MDg0fQ.55wx1KXP5QzJB14p-AevCrASiYqMo9fgBYXBQf4V1C8",
+    "token_type": "Bearer",
+    "expired_at": "2026-04-12T14:31:24+07:00"
+  },
+  "message": "Login Successfully",
+  "status": "200"
 }
 ```
 
@@ -265,12 +272,14 @@ Header:
 Authorization: Bearer <token>
 ```
 
----
+Response:
 
-## Profile
-
-```
-GET /api/v1/profile
+```json
+{
+  "data": "",
+  "message": "Logout Successfully",
+  "status": "200"
+}
 ```
 
 ---
@@ -280,15 +289,36 @@ GET /api/v1/profile
 ## Create Merchant
 
 ```
-POST /api/v1/merchant
+POST /api/v1/merchants
+```
+
+Header:
+
+```
+Authorization: Bearer <token>
 ```
 
 Request:
 
 ```json
 {
-  "name": "Blibli",
-  "merchant_code": "M0001"
+  "name": "BLIBLI",
+  "merchant_code": "M0002"
+}
+```
+
+Response:
+
+```json
+{
+  "data": {
+    "id": 1,
+    "name": "BLIBLI",
+    "merchant_code": "M0002",
+    "status": "ACTIVE"
+  },
+  "message": "Merchant Created Successfully",
+  "status": "200"
 }
 ```
 
@@ -297,7 +327,36 @@ Request:
 ## Get All Merchant
 
 ```
-GET /api/v1/merchant
+GET /api/v1/merchants
+```
+
+Header:
+
+```
+Authorization: Bearer <token>
+```
+
+Response:
+
+```json
+{
+  "data": [
+    {
+      "id": 2,
+      "name": "SHOPEE",
+      "merchant_code": "M0001",
+      "status": "ACTIVE"
+    },
+    {
+      "id": 1,
+      "name": "BLIBLI",
+      "merchant_code": "M0002",
+      "status": "ACTIVE"
+    }
+  ],
+  "message": "Successfully",
+  "status": "200"
+}
 ```
 
 ---
@@ -305,7 +364,17 @@ GET /api/v1/merchant
 ## Suspend Merchant
 
 ```
-PATCH /api/v1/merchant/:id/suspend
+PATCH /api/v1/merchant/{id}/suspend
+```
+
+Response:
+
+```json
+{
+  "data": "",
+  "message": "Merchant Suspended",
+  "status": "200"
+}
 ```
 
 ---
@@ -326,22 +395,48 @@ Request:
 }
 ```
 
+Response:
+
+```json
+{
+  "data": {
+    "merchant_code": "M0001",
+    "status": "LINKED"
+  },
+  "message": "Merchant Linked Successfully",
+  "status": "200"
+}
+```
+
 ---
 
 # 💰 WALLET MODULE
 
-## Top-Up Balance
+## Transfer-In (Top-Up Balance)
 
 ```
-POST /api/v1/topup
+POST /api/v1/tranfers-in
 ```
 
 Request:
 
 ```json
 {
-  "amount": 10000,
+  "amount": 50000,
   "phone_number": "085100000001"
+}
+```
+
+Request:
+
+```json
+{
+  "data": {
+    "amount": 50000,
+    "status": "SUCCESS"
+  },
+  "message": "Tranfers In Successfully",
+  "status": "200"
 }
 ```
 
@@ -358,6 +453,20 @@ Request:
 ```json
 {
   "phone_number": "085100000001"
+}
+```
+
+Response:
+
+```json
+{
+  "data": {
+    "name": "Helia Gandhi",
+    "phone_number": "085100000001",
+    "balance": 100000
+  },
+  "message": "Balance Retrieved Successfully",
+  "status": "200"
 }
 ```
 
@@ -379,6 +488,38 @@ Request:
 }
 ```
 
+Response:
+
+```json
+{
+  "data": {
+    "phone_number": "085100000001",
+    "history_transaction": [
+      {
+        "reference_no": "REF0001",
+        "type": "CREDIT",
+        "amount": 5000,
+        "created_at": "2026-04-12 15:01:32"
+      },
+      {
+        "reference_no": "REF0001",
+        "type": "DEBIT",
+        "amount": 10000,
+        "created_at": "2026-04-12 15:00:33"
+      },
+      {
+        "reference_no": "TOPUP",
+        "type": "CREDIT",
+        "amount": 50000,
+        "created_at": "2026-04-12 14:48:59"
+      }
+    ]
+  },
+  "message": "History Retrieved Successfully",
+  "status": "200"
+}
+```
+
 ---
 
 # 💳 TRANSACTION MODULE
@@ -393,10 +534,27 @@ Request:
 
 ```json
 {
-  "reference_no": "REF001",
-  "merchant_code": "M0001",
-  "amount": 5000,
+  "reference_no": "REF0001",
+  "merchant_code": "M0002",
+  "amount": 10000,
   "phone_number": "085100000001"
+}
+```
+
+Request:
+
+```json
+{
+  "data": {
+    "reference_no": "REF0001",
+    "status": "INITIATED",
+    "amount": 10000,
+    "phone_number": "085100000001",
+    "created_at": "2026-04-12T14:57:19.474725+07:00",
+    "expired_at": "2026-04-12T15:12:19.4743771+07:00"
+  },
+  "message": "Transaction Initiated Successfully",
+  "status": "200"
 }
 ```
 
@@ -412,9 +570,26 @@ Request:
 
 ```json
 {
-  "reference_no": "REF001",
-  "merchant_code": "M0001",
+  "reference_no": "REF0001",
+  "merchant_code": "M0002",
   "phone_number": "085100000001"
+}
+```
+
+Response:
+
+```json
+{
+  "data": {
+    "reference_no": "REF0001",
+    "status": "CAPTURED",
+    "amount": 10000,
+    "phone_number": "085100000001",
+    "created_at": "2026-04-12T14:57:19.474725+07:00",
+    "captured_at": "2026-04-12T15:00:33.984732+07:00"
+  },
+  "message": "Transaction Captured Successfully",
+  "status": "200"
 }
 ```
 
@@ -430,10 +605,29 @@ Request:
 
 ```json
 {
-  "reference_no": "REF001",
-  "merchant_code": "M0001",
+  "reference_no": "REF0001",
+  "merchant_code": "M0002",
   "phone_number": "085100000001",
-  "amount": 2000
+  "amount": 5000
+}
+```
+
+Response:
+
+```json
+{
+  "data": {
+    "reference_no": "REF0001",
+    "status": "RESERVE_REFUND",
+    "amount": 10000,
+    "refunded_amount": 5000,
+    "phone_number": "085100000001",
+    "created_at": "2026-04-12T14:57:19.474725+07:00",
+    "captured_at": "2026-04-12T15:00:33.984732+07:00",
+    "refunded_at": "2026-04-12T15:01:32.033367+07:00"
+  },
+  "message": "Transaction Refunded Successfully",
+  "status": "200"
 }
 ```
 
@@ -455,6 +649,57 @@ Request:
 }
 ```
 
+Response:
+
+```json
+{
+  "data": {
+    "reference_no": "REF0002",
+    "status": "VOID",
+    "amount": 10000,
+    "phone_number": "085100000001",
+    "void_at": "2026-04-12T15:02:20.048673+07:00"
+  },
+  "message": "Transaction Voided Successfully",
+  "status": "200"
+}
+```
+
+---
+
+## Inquiry Transaction
+
+```
+POST /api/v1/transactions/inquiry
+```
+
+Request:
+
+```json
+{
+  "reference_no": "REF0002",
+  "merchant_code": "M0002",
+  "phone_number": "085100000001"
+}
+```
+
+Response:
+
+```json
+{
+  "data": {
+    "reference_no": "REF0002",
+    "status": "VOID",
+    "amount": 10000,
+    "phone_number": "085100000001",
+    "created_at": "2026-04-12T15:02:10.535825+07:00",
+    "voided_at": "2026-04-12T15:02:20.048673+07:00"
+  },
+  "message": "Transaction Inquiry Successfully",
+  "status": "200"
+}
+```
+
 ---
 
 # 📊 Business Flow
@@ -462,7 +707,7 @@ Request:
 ## Payment Flow
 
 ```
-Initiated → Capture → Refund
+Authpayment(Initiated) → Capture → Refund
            ↓
           Void
 ```
@@ -525,18 +770,5 @@ PORT
 ```
 
 5. Deploy
-
----
-
-# 📌 Catatan
-
-Project ini menggunakan:
-
-- SQL Transaction (`BEGIN`, `COMMIT`, `ROLLBACK`)
-- Row Lock (`FOR UPDATE`)
-- JWT Session Handling
-- Foreign Key Constraint
-
-Semua transaksi finansial dilakukan secara atomic untuk menjaga konsistensi data.
 
 ---
