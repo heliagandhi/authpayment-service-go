@@ -22,10 +22,10 @@ func NewMerchantController() *MerchantController {
 	}
 }
 
-
 // Create Merchant
 // @Summary Create new merchant
 // @Tags Merchant
+// @Security BearerAuth
 // @Accept json
 // @Produce json
 // @Param request body request.CreateMerchantRequest true "Create Merchant"
@@ -74,10 +74,10 @@ func (mc *MerchantController) Create(
 	)
 }
 
-
 // Get All Merchants
 // @Summary Get all merchants
 // @Tags Merchant
+// @Security BearerAuth
 // @Produce json
 // @Success 200 {array} response.MerchantResponse
 // @Router /merchants [get]
@@ -113,10 +113,10 @@ func (mc *MerchantController) GetAll(
 	)
 }
 
-
 // Suspend Merchant
 // @Summary Suspend merchant
 // @Tags Merchant
+// @Security BearerAuth
 // @Produce json
 // @Param id path int true "Merchant ID"
 // @Success 200 {object} map[string]interface{}

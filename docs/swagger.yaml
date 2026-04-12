@@ -450,6 +450,8 @@ paths:
             items:
               $ref: '#/definitions/response.MerchantResponse'
             type: array
+      security:
+      - BearerAuth: []
       summary: Get all merchants
       tags:
       - Merchant
@@ -470,6 +472,8 @@ paths:
           description: OK
           schema:
             $ref: '#/definitions/response.MerchantResponse'
+      security:
+      - BearerAuth: []
       summary: Create new merchant
       tags:
       - Merchant
@@ -489,6 +493,8 @@ paths:
           schema:
             additionalProperties: true
             type: object
+      security:
+      - BearerAuth: []
       summary: Suspend merchant
       tags:
       - Merchant
