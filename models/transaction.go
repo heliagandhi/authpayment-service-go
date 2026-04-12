@@ -33,4 +33,5 @@ const (
 	TransactionVoid          = "VOID"
 )
 
+// set expired auth
 const TransactionExpiryMinutes = 15

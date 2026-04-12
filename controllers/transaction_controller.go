@@ -41,7 +41,7 @@ func (tc *TransactionController) Create(
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
-			"invalid request",
+			"Invalid Request",
 		)
 		return
 	}
@@ -86,7 +86,7 @@ func (tc *TransactionController) Create(
 
 	utils.SuccessResponse(
 		c,
-		"transaction initiated",
+		"Transaction Initiated Successfully",
 		resp,
 	)
 }
@@ -110,7 +110,7 @@ func (tc *TransactionController) Capture(
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
-			"invalid request",
+			"Invalid Request",
 		)
 		return
 	}
@@ -152,7 +152,7 @@ func (tc *TransactionController) Capture(
 
 	utils.SuccessResponse(
 		c,
-		"transaction captured",
+		"Transaction Captured Successfully",
 		resp,
 	)
 }
@@ -176,7 +176,7 @@ func (tc *TransactionController) Refund(
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
-			"invalid request",
+			"Invalid Request",
 		)
 		return
 	}
@@ -222,7 +222,7 @@ func (tc *TransactionController) Refund(
 
 	utils.SuccessResponse(
 		c,
-		"transaction refunded",
+		"Transaction Refunded Successfully",
 		resp,
 	)
 }
@@ -246,7 +246,7 @@ func (tc *TransactionController) Void(
 		utils.ErrorResponse(
 			c,
 			http.StatusBadRequest,
-			"invalid request",
+			"Invalid Request",
 		)
 		return
 	}
@@ -284,7 +284,107 @@ func (tc *TransactionController) Void(
 
 	utils.SuccessResponse(
 		c,
-		"transaction voided",
+		"Transaction Voided Successfully",
+		resp,
+	)
+}
+
+
+// Inquiry godoc
+// @Summary Inquiry Transaction
+// @Description Check transaction status by reference number
+// @Tags Transaction
+// @Accept json
+// @Produce json
+// @Security BearerAuth
+// @Param request body request.InquiryTransactionRequest true "Inquiry Request"
+// @Success 200 {object} response.InquiryTransactionResponse
+// @Failure 400 {object} utils.ErrorResponse
+// @Router /transactions/inquiry [post]
+func (tc *TransactionController) Inquiry(
+	c *gin.Context,
+) {
+
+	var req request.InquiryTransactionRequest
+
+	if err :=
+		c.ShouldBindJSON(&req); err != nil {
+
+		utils.ErrorResponse(
+			c,
+			http.StatusBadRequest,
+			"Invalid Request",
+		)
+
+		return
+	}
+
+	consumerID :=
+		c.GetInt("consumer_id")
+
+	tx, phoneNumber, err :=
+		tc.service.Inquiry(
+			req,
+			consumerID,
+		)
+
+	if err != nil {
+
+		utils.ErrorResponse(
+			c,
+			http.StatusBadRequest,
+			err.Error(),
+		)
+
+		return
+	}
+
+	var capturedAtStr string
+	var refundedAtStr string
+	var voidedAtStr string
+
+	if tx.CapturedAt != nil {
+		capturedAtStr =
+			tx.CapturedAt.
+				In(utils.JakartaLocation).
+				Format(time.RFC3339Nano)
+	}
+
+	if tx.RefundedAt != nil {
+		refundedAtStr =
+			tx.RefundedAt.
+				In(utils.JakartaLocation).
+				Format(time.RFC3339Nano)
+	}
+
+	if tx.VoidedAt != nil {
+		voidedAtStr =
+			tx.VoidedAt.
+				In(utils.JakartaLocation).
+				Format(time.RFC3339Nano)
+	}
+
+	resp :=
+		response.InquiryTransactionResponse{
+			ReferenceNo: tx.ReferenceNo,
+			Status:      tx.Status,
+			Amount:      tx.Amount,
+
+			PhoneNumber: phoneNumber,
+
+			CreatedAt:
+				tx.CreatedAt.
+					In(utils.JakartaLocation).
+					Format(time.RFC3339Nano),
+
+			CapturedAt: capturedAtStr,
+			RefundedAt: refundedAtStr,
+			VoidedAt:   voidedAtStr,
+		}
+
+	utils.SuccessResponse(
+		c,
+		"Transaction Inquiry Successfully",
 		resp,
 	)
 }

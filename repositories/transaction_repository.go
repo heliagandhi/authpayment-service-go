@@ -264,6 +264,7 @@ func (r *TransactionRepository) GetByReference(
 	       created_at,
 	       expired_at,
 	       captured_at,
+		   refunded_at,
 	       voided_at
 	FROM transactions
 	WHERE reference_no = $1
@@ -288,6 +289,7 @@ func (r *TransactionRepository) GetByReference(
 		&tx.CreatedAt,
 		&tx.ExpiredAt,
 		&tx.CapturedAt,
+		&tx.RefundedAt,
 		&tx.VoidedAt,
 	)
 
